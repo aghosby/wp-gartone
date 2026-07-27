@@ -1,0 +1,1195 @@
+/**
+ *
+ * Styles related to base HTML components
+ * are contained here
+ *
+*/
+
+// -----------------------------------------------
+// Site default styles
+// -----------------------------------------------
+
+:root {
+	font-size: 100%;
+}
+
+html {
+	// scroll-behavior: smooth;
+	height: 100%;
+}
+
+body {
+    //overflow-x: hidden;
+	font-family: $font-primary;
+	font-weight: $font-regular;
+    //background-color: $bkg-1;
+	height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+h1,
+.h1,
+h2,
+.h2 {
+	span {
+		color: $primary;
+	}
+}
+
+/* Custom selection color */
+*::selection {
+	background-color: $primary;
+	color: $white;
+}
+
+// Styling for link-like behaviour
+[data-link] {
+	cursor: pointer;
+}
+
+// .fas,
+// .fab,
+// .fa {
+// 	color: $primary;
+// }
+
+.site {
+	display: flex;
+	flex-flow: column;
+	flex-direction: column;
+	height: auto;
+}
+
+// Fills up rest of page if height less than viewport height.
+// Only use in a flex child.
+.flex-fill {
+	flex: 1;
+}
+
+// Default section padding
+.default {
+	padding: 0 0 3rem;
+}
+
+.g-padx { 
+    padding-left: 5%;
+    padding-right: 5%;
+
+    @include sbx-media-min(md) {
+        padding-left: 8%;
+        padding-right: 8%;
+    }
+
+    @include sbx-media-min(lg) {
+        padding-left: 8%;
+        padding-right: 8%;
+    }
+
+    @include sbx-media-min(xxl) {
+        padding-left: 10%;
+        padding-right: 10%;
+    }
+
+    @include sbx-media-min(xxxl) {
+        padding-left: 15%;
+        padding-right: 15%;
+    }
+}
+
+.g-padx.lg {
+    padding-left: 8%;
+    padding-right: 8%;
+}
+
+// -----------------------------------------------
+// Custom Bootstrap button styles
+// -----------------------------------------------
+// This section ADDS custom Bootstrap button styles,
+// that cannot be done in the 'Button styles' section of variables.scss.
+// An example of such custom style will be the 'text-transform' property.
+// To OVERRIDE the default btn styles, please do so in _variables.scss.
+// You can change defaults like padding, border radius and font family.
+
+.btn {
+    display: inline-flex;
+    position: relative;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    padding: 0;
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    //border: 1px dashed rgba($black, 0.4);
+
+    a {
+        width: 100%;
+        height: 100%;
+        line-height: 1;
+        display: inline-flex;
+        position: relative;
+        justify-content: center;
+        align-items: center;
+        font-size: 1.1rem;
+        font-family: $font-medium;
+        letter-spacing: 0.06rem;
+
+        .hover-bkg {
+            border-radius: 50%;
+            width: 120%;
+            height: 300%;
+            transition: all 1s ease;
+            position: absolute;
+            inset: 100% auto auto;
+            transform: translateX(-50%);
+            top: 150%;
+            left: 50%;
+            z-index: 1;
+        }
+
+        .btn-text {
+            position: relative;
+            z-index: 2;
+        }
+    }
+
+    &:hover {
+
+        &.blue {
+            a {
+                color: black;
+                .hover-bkg {
+                    top: -100%;
+                    background: rgba($tertiary-blue-dark, 1);
+                }
+            }
+        }
+
+        &.black {
+
+            a {
+                color: black;
+
+                .hover-bkg {
+                    top: -100%;
+                    background: rgba($white, 1);
+                }
+            }
+        }
+
+        &.green {
+            a {
+                color: black;
+                .hover-bkg {
+                    top: -100%;
+                    background: rgba($primary, 1);
+                }
+            }
+        }
+
+        &.primary {
+            a {
+                color: black;
+                .hover-bkg {
+                    top: -100%;
+                    background: rgba($primary, 1);
+                }
+            }
+        }
+
+        &.orange {
+            a {
+                color: black;
+                .hover-bkg {
+                    top: -100%;
+                    background: rgba($tertiary-orange-dark, 1);
+                }
+            }
+        }
+
+        &.pink {
+            a {
+                color: black;
+                .hover-bkg {
+                    top: -100%;
+                    background: rgba($tertiary-pink-dark, 1);
+                }
+            }
+        }
+
+        &.purple {
+            //border: 1px solid $primary;
+
+            a {
+                color: black;
+
+                .hover-bkg {
+                    top: -100%;
+                    background: rgba($tertiary-purple-dark, 1);
+                }
+            }
+        }
+
+        &.yellow {
+            a {
+                color: black;
+                .hover-bkg {
+                    top: -100%;
+                    background: rgba($tertiary-yellow-dark, 1);
+                }
+            }
+        }
+        
+    }
+
+	@include sbx-media-max(md) {
+        width: 100%;
+        font-size: 0.95rem;
+	}
+
+    &.lg {
+        width: 11rem;
+        height: 3.5rem;
+
+        a {
+            font-size: 1.2rem;
+            font-family: $font-medium;
+            letter-spacing: 0.07rem;
+        }
+
+        &.auto {
+            width: fit-content;
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+    }
+
+    &.md {
+        width: 10rem;
+        height: 3rem;
+
+        a {
+            font-size: 0.95rem;
+            font-family: $font-medium;
+            letter-spacing: 0.04rem;
+        }
+
+        &.auto {
+            width: fit-content;
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+    }
+
+    &.primary {
+        background: $black;
+        border: 2px solid $black;
+        
+        a {
+            color: $white;
+        }
+    }
+
+    &.bkg-wht {
+        background: $white;
+        border: 2px solid $black;
+
+        a {
+            color: $black;
+        }
+    }
+
+    &.black {
+        background: $black;
+        border: 1px solid $black;
+        
+        a {
+            color: $white;
+        }
+    }
+
+    &.bkg-blue {
+        background: $tertiary-blue-dark;
+        border: 2px solid $tertiary-blue-dark;
+
+        a {
+            color: $black;
+        }
+    }
+
+    &.bkg-orange {
+        background: $tertiary-orange-dark;
+        border: 2px solid $tertiary-orange-dark;
+
+        a {
+            color: $black;
+        }
+    }
+
+    &.bkg-pink {
+        background: $tertiary-pink-dark;
+        border: 2px solid $tertiary-pink-dark;
+
+        a {
+            color: $black;
+        }
+    }
+
+    &.bkg-purple {
+        background: $tertiary-purple-dark;
+        border: 2px solid $tertiary-purple-dark;
+
+        a {
+            color: $black;
+        }
+    }
+
+    &.bkg-green {
+        background: $primary;
+        border: 2px solid $primary;
+
+        a {
+            color: $black;
+        }
+    }
+
+}
+
+// Change color of btn-dark
+.btn-dark {
+	$btn-background: $black;
+	$btn-border: $black;
+	$btn-color: $white;
+	@include button-variant($btn-background, $btn-border, $btn-color);
+}
+
+// Change color of btn-outline-dark
+.btn-outline-dark {
+	$btn-color: $black;
+	@include button-outline-variant($btn-color);
+}
+
+// Change btn-light styles
+.btn-light {
+	$btn-background: $white;
+	$btn-border: $black;
+	$btn-color: $dark;
+	@include button-variant($btn-background, $btn-border, $btn-color);
+}
+
+// -----------------------------------------------
+// Site-wide components
+// -----------------------------------------------
+
+.sec-hdr {
+
+    &.xl {
+        font-size: 2.5rem;
+        line-height: 1.5;
+        letter-spacing: 0.1rem;
+        font-family: $font-bold;
+
+        @include sbx-media-min(md) {
+            font-size: 4.2rem;
+            line-height: 1.4;
+        }
+
+        span {
+            font-size: 1.8rem;
+            line-height: 1;
+
+            @include sbx-media-min(md) {
+                font-size: 2.8rem;
+            }
+        }
+    }
+
+    span {
+        display: inline-block;
+        border: 3px solid $black;
+        border-radius: 0.7rem;
+        background: $primary;
+        padding: 0.7rem 1rem 0.6rem;
+        position: relative;
+        color: $black;
+        top: -0.5rem;
+
+        @include sbx-media-min(md) {
+            top: -1rem;
+        }
+
+        &:before {
+            content: '';
+            width: calc(100% + 0.4rem);
+            height: calc(100% + 0.5rem);
+            border-radius: 0.8rem;
+            position: absolute;
+            background: $black;
+            bottom: -0.4rem;
+            left: -0.4rem;
+            z-index: -1;
+        }
+    }
+
+    &.lg {
+        font-size: 1.7rem;
+        font-family: $font-bold;
+        line-height: 1.6;
+        letter-spacing: 0.03rem;
+
+        @include sbx-media-min(md) {
+            font-size: 3.5rem;
+            line-height: 1.2;
+        }
+
+        span {
+            font-size: 1.7rem;
+            line-height: 1;
+            top: 0;
+
+            @include sbx-media-min(md) {
+                font-size: 2.2rem;
+                top: -1rem;
+            }
+        }
+    }
+
+    &.md {
+        font-size: 1.4rem;
+        font-family: $font-medium;
+        line-height: 1.2;
+        letter-spacing: 0.03rem;
+
+        @include sbx-media-min(md) {
+            font-size: 2.2rem;
+        }
+
+        &.ext-space {
+            font-size: 2rem;
+            line-height: 1.4;
+            letter-spacing: 0.07rem;
+        }
+    }
+
+    &.mmd {
+        font-size: 1.2rem;
+        font-family: $font-medium;
+        line-height: 1.4;
+        letter-spacing: 0.03rem;
+
+        @include sbx-media-min(md) {
+            font-size: 1.7rem;
+            line-height: 1.2;
+        }
+    }
+
+    &.sm {
+        font-size: 1.1rem;
+        font-family: $font-medium;
+        line-height: 1.4;
+        letter-spacing: 0.03rem;
+
+        @include sbx-media-min(md) {
+            font-size: 1.3rem;
+            line-height: 1.2;
+        }
+    }
+
+    &.chip {
+        font-size: 1rem;
+        letter-spacing: 0.07rem;
+        font-family: $font-medium;
+        padding: 0.6rem 1rem;
+        display: inline-block;
+        border-radius: 0.4rem;
+        line-height: 1;
+
+        &.secondary {
+            background: $secondary;
+            color: black;
+        }
+
+        &.green {
+            background: $tertiary-green-light;
+        }
+
+        &.pink {
+            background: $tertiary-pink-light;
+        }
+
+        &.primary {
+            background: $primary;
+            color: black;
+        }
+
+        &.purple {
+            background: $tertiary-purple-light;
+        }
+    }
+
+    &.primary {
+        color: $primary;
+    }
+    &.secondary {
+        color: $secondary;
+    }
+    &.secondary-light {
+        color: $bkg-1;
+    }
+    &.dark-grey {
+        color: rgba($dark, 0.8);
+    }
+    &.primary-dark {
+        color: $primary-dark;
+    }
+    &.wht {
+        color: rgba($white, 0.7);
+    }
+}
+
+.section-image {
+    width: 100%;
+    // height: 60vh;
+    border-radius: $radius-reg;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.sec-text {
+
+    &.has-icon {
+
+        ul {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            margin: 0;
+
+            li {
+                width: 100%;
+                display: inline-block;
+                font-size: 0.85rem;
+                line-height: 2.5;
+                letter-spacing: 0.04rem;
+                list-style: none;
+                padding-left: 1.5rem;
+                position: relative;
+                //color: rgba($white, 0.8);
+
+                @include sbx-media-min(md) {
+                    width: 48%;
+                }
+
+                &::before {
+                    content: '\f058';
+                    font-size: 0.85rem;
+                    font-family: 'Font Awesome 6 Free';
+                    position: absolute;
+                    color: rgba($primary, 0.8);
+                    left: 0;
+                }
+
+                a {
+                    color: rgba($secondary, 0.8) !important;
+
+                    &:hover {
+                        color: $secondary;
+                    }
+                }
+            }
+
+            & + p {
+                margin-top: 1rem;
+            }
+        }
+
+        &.full {
+
+            ul li {
+                width: 100%;
+            }
+        }
+
+        &.pink {
+            ul {
+                li {
+                    &::before {
+                        color: rgba($tertiary-pink-dark, 1);
+                    }
+                }
+            }
+        }
+
+        &.blue {
+            ul {
+                li {
+                    &::before {
+                        color: rgba($tertiary-blue-dark, 1);
+                    }
+                }
+            }
+        }
+    }
+}
+
+.sec-text, 
+.sec-text p {
+    font-size: 1rem;
+    font-family: $font-primary;
+    letter-spacing: 0.04rem;
+    color: rgba($text-dark, 0.9);
+    margin-bottom: 0.6rem;
+    line-height: 1.6;
+
+    @include sbx-media-min(md) {
+        font-size: 1rem;
+    }
+
+    @include sbx-media-min(lg) {
+        font-size: 1.2rem;
+    }
+
+    &.md {
+        font-size: 0.9rem;
+        font-family: $font-light;
+
+        @include sbx-media-min(md) {
+            font-size: 1rem;
+        }
+    }
+
+    &.mmd {
+        font-size: 0.9rem;
+        font-family: $font-primary;
+        margin-bottom: 0;
+        line-height: 1.5;
+
+        @include sbx-media-min(md) {
+            font-size: 1.1rem;
+        }
+    }
+
+    &.sm {
+        font-size: 0.85rem;
+        font-family: $font-regular;
+
+        @include sbx-media-min(md) {
+            font-size: 0.9rem;
+        }
+    }
+
+    &.lg {
+        font-size: 1.1rem !important;
+
+        @include sbx-media-min(md) {
+            font-size: 1.1rem;
+        }
+    }
+
+    a {
+        color: $dark;
+        transition: all $transition-slow;
+
+        &:hover {
+            color: $primary;
+        }
+    }
+
+    &.black {
+        color: $black;
+    }
+
+    &.wht {
+        color: rgba($white, 0.7);
+
+        p {
+            color: rgba($white, 0.7);
+        }
+    }
+
+    .grey {
+        color: $secondary-dark;
+    }
+
+    p > img {
+        margin: 1rem 0;
+        border-radius: $radius-sm;
+
+        @include sbx-media-min(md) {
+            margin: 2rem 0;
+        }
+    }
+
+    img {
+        width: 100%;
+        height: auto;
+    }
+
+    h2 {
+        font-size: 1.2rem;
+        font-family: $font-medium;
+        line-height: 1.4;
+        letter-spacing: 0.04rem;
+        margin: 2rem 0 0.5rem;
+
+        @include sbx-media-min(md) {
+            font-size: 1.9rem;
+            line-height: 1.2;
+        }
+    }
+
+    h3 {
+        font-size: 1.2rem;
+        font-family: $font-medium;
+        line-height: 1.4;
+        letter-spacing: 0.05rem;
+        margin: 1.5rem 0 0.5rem;
+
+        @include sbx-media-min(md) {
+            font-size: 1.5rem;
+            line-height: 1.2;
+        }
+    }
+
+    h4 {
+        font-size: 1.5rem;
+    }
+    h4 + p {
+        margin-top: 2vh;
+    }
+    h2 + p,
+    h3 + p  {
+        margin-top: 1rem;
+    }
+    p + h2 {
+        margin-top: 4vh;
+        margin-bottom: 3.5vh;
+    }
+    p + h3,
+    p + h4 {
+        margin-top: 1.5rem;
+    }
+}
+
+.bkg {
+
+    &-blue {
+        background: $tertiary-blue-light;
+    }
+
+    &-blue-gradient {
+        background: linear-gradient(to bottom, $tertiary-blue-light, #FFF);
+    }
+
+    &-blue-bottom-gradient {
+        background: linear-gradient(to bottom, #FFF, $tertiary-blue-light);
+    }
+
+    &-primary-gradient {
+        background: linear-gradient(to bottom, $primary-lighter, #FFF);
+    }
+
+    &-grey {
+        background-color: $light;
+    }
+
+    &-dark {
+        background-color: $dark;
+    }
+
+    &-ft-dark {
+        background-color: $bkg-dark;
+    }
+
+    &-light {
+        background-color: $bkg-light;
+    }
+
+    &-sec-light {
+        background-color: rgba($primary, 0.1);
+    }
+
+    &-sec-grey {
+        background-color: $bkg-grey;
+    }
+    
+}
+
+
+// Site-wide notice
+.site-notice {
+	$component-color: $danger; // Change this
+
+	background-color: $component-color;
+	color: $white;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	max-height: 10rem;
+	transition: max-height $transition-fast ease-out;
+
+	&__message {
+		margin: 0.25rem;
+		flex: 1 1 99%;
+		text-align: center;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		font-size: 0.925em;
+
+		p:last-child {
+			margin-bottom: 0;
+		}
+	}
+
+	&__dismiss {
+		cursor: pointer;
+		height: 2rem;
+		width: 2rem;
+		margin: 0.25rem 0.5rem;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		line-height: 1;
+		font-size: 1.15rem;
+		border-radius: $border-radius;
+		transition: background-color $transition-fast ease-in;
+
+		&:hover,
+		&:focus {
+			background-color: lighten($color: $component-color, $amount: 5%);
+		}
+	}
+
+	&--fixed {
+		position: fixed;
+		top: 0;
+		left: 0;
+		right: 0;
+		z-index: 999;
+	}
+
+	&.closing {
+		max-height: 0;
+	}
+}
+
+// 404 page styles
+.page-404 {
+	color: $white;
+	min-height: 60vh;
+	display: flex;
+	align-items: center;
+
+	&__title,
+	&__message,
+	&__search-form,
+	&__back-home {
+		margin-bottom: 2.5rem;
+	}
+
+	&__title {
+		margin-top: 3rem;
+	}
+}
+
+// Search results
+.search-results {
+	h1 {
+		color: $primary;
+	}
+
+	.search-cards {
+		margin: 1.5rem 0;
+		padding: 0.5rem;
+		display: flex;
+		flex-flow: column wrap;
+		@include sbx-media-min(lg) {
+			flex-flow: row nowrap;
+			margin: 2rem 0;
+		}
+
+		&-content {
+			flex: 1 1 50%;
+		}
+
+		&-image {
+			display: none;
+			min-height: 5rem;
+			flex: 0 0 25%;
+
+			@include sbx-media-min(lg) {
+				display: inline-flex;
+				margin-right: 2rem;
+				max-height: 8rem;
+			}
+
+			@include sbx-media-min(xl) {
+				flex: 0 0 20%;
+			}
+		}
+
+		&-description {
+			margin: 0.5rem 0 0;
+		}
+
+		h2 {
+			@extend .h4;
+			margin-bottom: 0.25rem;
+
+			@include sbx-media-min(lg) {
+				margin-top: -0.3rem;
+			}
+		}
+
+		a {
+			color: $primary-dark;
+			transition: color $transition-fast ease-out;
+
+			&:hover,
+			&:active,
+			&:focus {
+				color: $primary;
+			}
+		}
+
+		.search-cards-link {
+			font-size: 0.855rem;
+			font-weight: $font-bold;
+			white-space: nowrap;
+		}
+	}
+}
+
+// No posts found text styles
+.no-posts {
+	text-align: center;
+}
+
+// Pagination Styles
+.pagination {
+	margin: 1rem auto 2rem;
+
+	.page-item {
+		font-size: 0.8rem;
+		font-weight: $font-medium;
+		margin: 0.4rem;
+
+		.page-link {
+			text-decoration: none;
+			border: 1px solid $dark;
+            outline: none;
+			color: $dark;
+			font-weight: inherit;
+            box-shadow: none;
+			background-color: $white;
+			padding: 0.7rem 1.2rem;
+            border-radius: 0.5rem;
+			transition: all $transition-normal;
+
+			&:hover {
+				color: $white;
+				background-color: $primary;
+				text-decoration: none;
+				cursor: pointer;
+				border-color: $primary;
+			}
+
+			.fas {
+				font-size: inherit;
+                display: none;
+			}
+
+			&.next,
+			&.prev {
+				color: $dark;
+				font-weight: inherit;
+				background-color: $white;
+				border-color: $dark;
+				border-radius: 0.5rem;
+				padding: 0.7rem 0.8rem;
+			}
+		}
+
+		&.active {
+			.page-link {
+				color: $white;
+				font-weight: inherit;
+				background-color: $primary;
+				border-color: $primary;
+				border-radius: 0.5rem;
+			}
+		}
+	}
+}
+
+// Scroll to top
+#scroll-to-top {
+    border-radius: 0.7rem;
+	background-color: $primary;
+	line-height: 1;
+	padding: 1rem;
+	position: absolute;
+	right: 3.5%;
+	bottom: 0rem;
+	cursor: pointer;
+	transition: transform $transition-normal ease-out,
+		background-color $transition-slow ease;
+    
+
+    @include sbx-media-min(md) {
+        padding: 1.4rem;
+        bottom: 5rem;
+        right: 2%;
+    }
+
+
+	&:hover,
+	&:focus,
+	&:active,
+	&.active {
+		transform: translateY(-5px);
+		background-color: darken($primary, 5%);
+	}
+
+	i {
+		color: $white;
+	}
+}
+
+.sitemap {
+	padding: 2.5rem 0;
+
+	h2 {
+		@extend h2;
+		// @extend .with-icon;
+		// text-align: center;
+		color: $dark;
+		margin-bottom: 2rem;
+	}
+
+	a {
+		display: inline-block;
+		color: $primary;
+		transition: color $transition-fast ease-out;
+		text-align: inherit;
+		font-size: 0.85rem;
+		line-height: 1.05;
+		margin: 0.25rem 0 2rem;
+
+		&:hover,
+		&:focus {
+			color: $primary;
+		}
+	}
+
+	li {
+		list-style: none;
+		// text-align: center;
+	}
+
+	ul {
+		padding: 0;
+	}
+
+	&-list {
+		margin: 0 0 2.5rem;
+	}
+
+	&-list-label {
+		margin: 0 0 0.5rem;
+	}
+
+	&-list-posts {
+		column-gap: 2rem;
+		margin: 0 0 3rem;
+		font-size: 0.85rem;
+
+		@include sbx-media-min(xs) {
+			column-count: 2;
+		}
+
+		@include sbx-media-min(lg) {
+			column-count: 3;
+			font-size: 0.925rem;
+		}
+
+		@include sbx-media-min(xl) {
+			column-count: 4;
+		}
+
+		@include sbx-media-min(xxl) {
+			column-count: 4;
+		}
+	}
+}
+
+.social-share {
+
+    .share {
+        width: 2rem;
+        height: 2rem;
+        align-items: center;
+        justify-content: center;
+        display: inline-flex;
+        border-radius: 0.5rem;
+        background-color: $dark;
+        transition: all 0.4s ease;
+        color: $white;
+
+        @include sbx-media-min(md) {
+            width: 2rem;
+            height: 2rem;
+        } 
+
+        &:hover {
+            background-color: $primary;
+        }
+    }
+}
+
+@keyframes wiggle {
+	0% {
+		transform: rotate(0deg);
+	}
+	25% {
+		transform: rotate(5deg);
+	}
+	75% {
+		transform: rotate(-5deg);
+	}
+	100% {
+		transform: rotate(0deg);
+	}
+}
+
+@keyframes float {
+	0% {
+		transform: translateY(0px);
+	}
+	50% {
+		transform: translateY(-20px);
+	}
+	100% {
+		transform: translateY(0px);
+	}
+}
+
+
+.only-mobile {
+    display: block;
+
+    @include sbx-media-min(md) {
+        display: none;
+    } 
+}
+
+.only-desktop {
+    display: none;
+
+    @include sbx-media-min(md) {
+        display: block;
+    } 
+}
